@@ -3,7 +3,6 @@
 
 <head>
 <meta charset="UTF-8">
-
 <title>Tabliss IP Info</title>
 
 <style>
@@ -17,8 +16,8 @@ body {
 }
 
 #ip-widget {
-
     display: inline-block;
+    width: max-content;
 
     box-sizing: border-box;
 
@@ -39,19 +38,14 @@ body {
     font-weight: 400;
 
     white-space: nowrap;
-
 }
 
 #ip-widget.mount-juliet {
-
     color: red;
-
     font-weight: 700;
-
 }
 
 </style>
-
 </head>
 
 <body>
@@ -59,7 +53,6 @@ body {
 <div id="ip-widget">
     Loading...
 </div>
-
 
 <script>
 
@@ -76,7 +69,6 @@ async function getIPInfo() {
         const data =
             await response.json();
 
-
         const ip =
             data.ip || "";
 
@@ -86,10 +78,8 @@ async function getIPInfo() {
         const country =
             data.country_name || "";
 
-
         widget.textContent =
             `${ip}, ${city}, ${country}`;
-
 
         if (
             city === "Mt. Juliet" ||
@@ -104,7 +94,6 @@ async function getIPInfo() {
 
         }
 
-
     } catch (error) {
 
         widget.textContent =
@@ -115,7 +104,6 @@ async function getIPInfo() {
     }
 
 }
-
 
 getIPInfo();
 
